@@ -1,0 +1,213 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Create — TALA by Lille</title><meta name="description" content="Direct your visual with Lille. Free taste, paid finish $1–$30.">
+<link rel="icon" type="image/png" href="../favicon.png"><meta name="theme-color" content="#000">
+<style>
+:root{--o:#f7931a;--o2:#ffb347;--mut:#a8a8a8;--dim:#737373;--line:#262626}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:#000;color:#fff;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:var(--o);text-decoration:none}img{max-width:100%}
+.wrap{width:min(1120px,100%);margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:30;background:rgba(0,0,0,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:10px;height:56px}.bar img{height:34px;width:auto}
+.bar b{font-size:.95rem}.bar b span{color:var(--mut);font-weight:500}
+.bar nav{margin-left:auto;display:flex;gap:18px;align-items:center}.bar nav a{color:var(--mut);font-size:.9rem;font-weight:650}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 22px;border:0;border-radius:999px;background:linear-gradient(180deg,var(--o2),var(--o) 58%,#e07f0e);color:#160c00;font-weight:850;font-size:.97rem;cursor:pointer;box-shadow:0 10px 30px rgba(247,147,26,.30),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn.ghost{background:rgba(255,255,255,.05);color:#fff;border:1px solid #363636;box-shadow:inset 0 1px 0 rgba(255,255,255,.09)}
+.btn.small{min-height:40px;padding:8px 16px;font-size:.87rem;color:#160c00}
+/* HERO — prompt front, proof behind */
+.hero{position:relative;padding:26px 0 8px;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(560px 320px at 88% -70px,rgba(247,147,26,.24),transparent 65%),radial-gradient(420px 280px at -90px 340px,rgba(247,147,26,.09),transparent 65%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;gap:22px}.hero .wrap>*{min-width:0}
+.eyebrow{color:var(--o);letter-spacing:.22em;text-transform:uppercase;font-size:.7rem;font-weight:850}
+h1{font-size:clamp(2.3rem,10vw,4.4rem);overflow-wrap:break-word;line-height:.98;letter-spacing:-.035em;font-weight:900;margin:10px 0}
+h1 .o{color:var(--o)} .lede{color:var(--mut);font-size:1.02rem;max-width:32rem}
+.promptbox{margin-top:18px;background:linear-gradient(180deg,rgba(247,147,26,.13),rgba(255,255,255,.03));border:1px solid rgba(247,147,26,.5);border-radius:22px;padding:10px;box-shadow:0 24px 60px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.14)}
+.promptbox textarea{width:100%;min-height:76px;resize:vertical;border:0;background:transparent;color:#fff;font:inherit;font-size:1.05rem;padding:10px;outline:none}
+.promptbox textarea::placeholder{color:#8a8a8a}
+.promptrow{display:flex;gap:8px;align-items:center}.promptrow .btn{flex:1}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;font-size:.82rem;font-weight:650;color:#eee;border:1px solid #2d2d2d;background:linear-gradient(180deg,#161616,#090909);padding:8px 13px;border-radius:999px;cursor:pointer}
+.chip.on{border-color:var(--o);color:var(--o)}
+.trust{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;color:var(--dim);font-size:.84rem;font-weight:650}
+.trust span:before{content:"✓ ";color:var(--o);font-weight:900}
+/* proof */
+.proof{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:10px;min-width:0}
+.proof figure{position:relative;border-radius:20px;overflow:hidden;border:1px solid #2c2c2c;background:#0a0a0a;box-shadow:0 24px 55px rgba(0,0,0,.65)}
+.proof img{display:block;width:100%;height:100%;object-fit:cover}
+.proof .wide{grid-column:span 2;aspect-ratio:16/7}.proof .tall{aspect-ratio:3/4}
+.proof figcaption{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);padding:6px 11px;border-radius:999px;font-size:.76rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.proof figcaption b{color:var(--o)}
+.logoCard{display:grid;place-items:center;padding:18px;background:radial-gradient(120% 120% at 50% 0,#181818,#000 72%)}
+.logoCard img{width:min(190px,70%);height:auto;object-fit:contain}
+section{padding:34px 0 4px}h2{font-size:clamp(1.6rem,6vw,2.35rem);line-height:1.05;letter-spacing:-.025em;font-weight:900}h2 .o{color:var(--o)}
+.sub{color:var(--mut);margin:8px 0 18px;max-width:36rem}
+.steps3{display:grid;gap:10px}
+.card{background:linear-gradient(180deg,#131313,#070707);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.card .n{font-size:1.7rem;font-weight:900;color:transparent;-webkit-text-stroke:1.4px var(--o)}
+.card h3{margin:6px 0 4px}.card p{color:var(--mut);font-size:.93rem}
+.pkgs{display:grid;gap:10px}
+.pkg{display:flex;align-items:center;gap:16px;background:linear-gradient(180deg,#131313,#070707);border:1px solid var(--line);border-radius:20px;padding:16px 18px}
+.pkg.hot{border-color:rgba(247,147,26,.6);background:linear-gradient(180deg,rgba(247,147,26,.15),rgba(247,147,26,.02))}
+.price{font-size:1.9rem;font-weight:900;color:var(--o);min-width:78px;letter-spacing:-.03em}.price small{font-size:.75rem;color:var(--mut)}
+.pkg h3{font-size:1rem}.pkg p{color:var(--mut);font-size:.89rem}
+details{border:1px solid var(--line);border-radius:18px;background:#080808;margin-top:12px}
+summary{cursor:pointer;padding:15px 18px;font-weight:750;list-style:none;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--o);font-weight:900}
+details .in{padding:0 18px 16px;color:var(--mut);font-size:.9rem}details .in p+p{margin-top:9px}
+.shelf{display:grid;gap:8px}.shelf div{display:flex;justify-content:space-between;border:1px solid var(--line);background:#080808;border-radius:14px;padding:12px 15px}
+.shelf code{font-family:ui-monospace,Menlo,monospace}.shelf b{color:var(--o)}
+/* studio */
+.studio{background:linear-gradient(180deg,rgba(247,147,26,.11),#050505 42%);border:1px solid rgba(247,147,26,.5);border-radius:26px;padding:18px;box-shadow:0 26px 64px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.13)}
+.steps{display:flex;gap:6px;margin:16px 0}.steps i{flex:1;height:5px;border-radius:99px;background:#282828}.steps i.on{background:var(--o)}
+.panel{display:none}.panel.on{display:block}
+label{font-size:.87rem;font-weight:750;display:grid;gap:7px}
+input,select,textarea{width:100%;min-height:52px;padding:13px 15px;border-radius:14px;border:1px solid #2d2d2d;background:linear-gradient(180deg,#111,#070707);color:#fff;font:inherit;font-size:1rem}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--o);box-shadow:0 0 0 3px rgba(247,147,26,.22)}
+.small{color:var(--mut);font-size:.9rem}.row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.row .btn{flex:1;min-width:140px}
+.chat{display:grid;gap:9px;margin:13px 0}.bubble{max-width:90%;padding:12px 14px;border-radius:17px;background:#171717;border:1px solid #2b2b2b;overflow-wrap:anywhere}
+.bubble.me{justify-self:end;background:rgba(247,147,26,.16);border-color:rgba(247,147,26,.42)}.bubble b{color:var(--o)}
+.ticket{border:1px dashed var(--o);border-radius:17px;padding:16px;background:#0a0a0a;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9rem}
+#preview{width:100%;aspect-ratio:1;border-radius:18px;border:1px solid #333;background:#000;box-shadow:0 18px 44px rgba(0,0,0,.6)}
+form{display:grid;gap:12px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 104px;color:var(--dim);font-size:.88rem}
+footer img{height:42px;width:auto;margin-bottom:12px}
+.dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:12px;background:rgba(12,12,12,.9);backdrop-filter:blur(14px);border:1px solid #303030;border-radius:999px;padding:7px 7px 7px 18px;box-shadow:0 18px 44px rgba(0,0,0,.68)}
+.dock b{line-height:1.15}.dock span{display:block;color:var(--dim);font-size:.78rem;font-weight:600}.dock .btn{margin-left:auto;min-height:46px}
+/* DESKTOP — distinct: split hero, proof right, 3-col, no dock */
+@media(min-width:900px){
+ .wrap{padding:0 28px}.hero{padding:52px 0 18px}.hero .wrap{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);align-items:center;gap:44px}
+ .proof .wide{aspect-ratio:16/8}.steps3{grid-template-columns:repeat(3,1fr)}
+ .pkgs{grid-template-columns:repeat(2,1fr)}.pkg.wide{grid-column:span 2}
+ .shelf{grid-template-columns:repeat(3,1fr)}form{grid-template-columns:1fr 1fr}form .full{grid-column:span 2}
+ .dock{display:none}footer{padding-bottom:42px}.studio{padding:26px}
+}
+@media(max-width:899px){.bar nav a:not(.btn){display:none}}
+@media(max-width:380px){.wrap{padding:0 14px}h1{font-size:2.35rem}.price{min-width:66px;font-size:1.65rem}.pkg{gap:12px;padding:15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<style>
+body{min-height:100dvh} .createWrap{width:min(760px,100%);margin:0 auto;padding:14px 16px 40px}
+.createTop{display:flex;align-items:center;gap:10px;padding:8px 0 4px} .createTop img{height:36px;width:auto}
+.createTop a{color:var(--mut);font-weight:700} .createTop .sp{flex:1}
+section{padding:10px 0} h2{font-size:clamp(1.7rem,7vw,2.4rem)}
+.chat{min-height:120px} .bubble{font-size:1rem;line-height:1.5}
+@media(min-width:900px){.createWrap{padding-top:26px} .studio{padding:30px}}
+</style></head><body>
+<div class="createWrap">
+<div class="createTop"><a href="../">← TALA</a><span class="sp"></span><img src="../tala-logo.webp" alt="TALA by Lille"><b>Create</b></div>
+<section id="studio">
+<p class="eyebrow">Studio</p><h2>Direct it here.</h2>
+<p class="sub">Approve your script, watch your free preview here. Your directed clip follows by email after Lille's final drawing check.</p>
+<div class="studio">
+<div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+<div class="panel on" data-p="0"><h3>1 · You</h3>
+<p class="small" style="margin:8px 0 14px">Fluid username is your free-taste key. No password, no keys. New? <a href="https://fluid-wallet.pages.dev">Create one free</a>.</p>
+<label>Email for delivery<input id="email" type="email" placeholder="you@example.com" autocomplete="email"></label>
+<label style="margin-top:12px">Fluid username<input id="u" placeholder="username" autocomplete="off"></label>
+<div class="row"><button class="btn" onclick="go(1)">Continue</button></div></div>
+
+<div class="panel" data-p="1"><h3>2 · Your idea</h3>
+<label style="margin-top:14px">Making<select id="kind"><option>Animation</option><option>Music video</option><option>Lyric clip</option><option>Movie / short film</option><option>Series episode</option><option>Ad</option><option>Facebook ad</option><option>Personal TikTok</option><option>WhatsApp status</option><option>Animated image</option><option>Documentary</option><option>Comic</option><option>Flyer</option><option>Image</option></select></label>
+<label style="margin-top:12px">Prompt<textarea id="idea" rows="3" placeholder="The picture in your head…"></textarea></label>
+<label style="margin-top:12px">MP3 (optional, stays on your device)<input id="mp3" type="file" accept="audio/*"></label><p class="small" id="mp3info"></p>
+<label style="margin-top:12px">Lyrics / lines<textarea id="lyrics" rows="4" placeholder="One line per row, exactly as sung…"></textarea></label>
+<div class="row"><button class="btn ghost" onclick="go(0)">Back</button><button class="btn" onclick="direct()">Talk to Lille</button></div></div>
+
+<div class="panel" data-p="2"><h3>3 · Direct together</h3><div class="chat" id="chat"></div>
+<label>Your change<textarea id="reply" rows="2" placeholder="Change anything…"></textarea></label>
+<div class="row"><button class="btn ghost" onclick="revise()">Revise</button><button class="btn" onclick="go(3)">Approve script ✓</button></div>
+<p class="small" style="margin-top:10px">Nothing is made until you approve.</p></div>
+
+<div class="panel" data-p="3"><h3>4 · Free taste</h3>
+<canvas id="preview" width="720" height="720" style="margin-top:14px"></canvas>
+<div class="row"><button class="btn" onclick="playPreview()">▶ Play</button><button class="btn ghost" onclick="downloadPreview()">Download</button></div>
+<p class="small" style="margin-top:12px">Watermarked preview from your approved script. Directed clip emailed to <b id="notifyTo">you</b> after Lille's final drawing check.</p>
+<div class="ticket" id="ticket" style="margin-top:12px"></div>
+<div class="row"><button class="btn" onclick="sendTicket()">Email me my clip</button><button class="btn ghost" onclick="downloadTicket()">Save script</button></div>
+<p class="small" style="margin-top:16px">Another version? Iterate from <b>$1</b>, or wait for free recharge by email.</p>
+<div class="row"><button class="btn ghost" onclick="go(2)">Change script</button><button class="btn" onclick="go(4)">Paid finish →</button></div></div>
+
+<div class="panel" data-p="4"><h3>5 · Paid finish</h3>
+<label style="margin-top:14px">Package<select id="pkg" onchange="price()">
+<option value="1">Try Clip ≤5s — $1</option><option value="5">Scene Pack 6×5s — $5</option>
+<option value="20" selected>Directed Teaser ≤30s — $20</option><option value="25">Directed Clip ≤45s — $25</option>
+<option value="30">Directed Minute ≤60s — $30 max</option></select></label>
+<label style="margin-top:12px">Extra iterations<select id="iter" onchange="price()"><option value="0">Included only — $0</option><option value="1">+1 — $1</option><option value="3">+3 — $3</option></select></label>
+<div class="ticket" id="total" style="margin-top:14px"></div>
+<p class="small" style="margin-top:12px">We confirm exact total before you pay. Pay from your own wallet.</p>
+<div class="row"><a class="btn" href="https://fluid-wallet.pages.dev">Pay with Fluid</a><button class="btn ghost" onclick="copyPay()">Copy pay address</button></div>
+<p class="small" id="copied" style="margin-top:8px"></p>
+<div class="row"><button class="btn ghost" onclick="go(3)">Back</button><button class="btn" onclick="sendOrder()">Send order</button></div></div>
+</div></section>
+
+
+<p class="small" style="margin-top:16px;text-align:center">Free taste watermarked · paid finish clean · total price first · <a href="../#packages">prices</a></p>
+</div>
+<script>
+var q=new URLSearchParams(location.search);
+if(q.get('prompt'))document.getElementById('idea').value=q.get('prompt');
+if(q.get('kind')){var k=document.getElementById('kind');for(var i=0;i<k.options.length;i++)if(k.options[i].text===q.get('kind'))k.selectedIndex=i}
+</script>
+<script>
+var _ef=document.getElementById('enquiry-form');_ef&&_ef.addEventListener('submit',function(e){e.preventDefault();
+var f=new FormData(this);
+var subject='TALA enquiry — '+f.get('kind');
+var body='Name: '+f.get('name')+'\nEmail: '+f.get('email')+'\nFluid username: '+(f.get('fluid')||'(none)')+'\nKind: '+f.get('kind')+'\n\n'+f.get('msg');
+location.href='mailto:kanugideontownsville@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);});
+</script>
+<script>
+var $=function(id){return document.getElementById(id)};
+function go(n){document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on',+p.dataset.p===n)});
+document.querySelectorAll('.steps i').forEach(function(p,i){p.classList.toggle('on',i<=n)});
+if(n===3)ticket();if(n===4)price();document.getElementById('studio').scrollIntoView({behavior:'smooth'})}
+$('mp3').addEventListener('change',function(){var f=this.files[0];if(!f)return;
+var a=new Audio(URL.createObjectURL(f));a.onloadedmetadata=function(){$('mp3info').textContent=f.name+' · '+a.duration.toFixed(1)+'s · stays on your device here'}});
+function scriptText(){var lines=$('lyrics').value.trim().split(/\n+/).filter(Boolean);
+var scenes=lines.length?lines.map(function(l,i){return 'Scene '+(i+1)+': lip-sync focus — "'+l+'" — action matches the lyric, beat in the character.'}).join('\n')
+:'Scene 1: root image. Scene 2: pressure. Scene 3: turn. Scene 4: payoff — hero in front, world reacting.';
+return 'Format: '+$('kind').value+'\nIdea: '+($('idea').value.trim()||'(to direct together)')+'\n'+scenes+'\nStyle: living animation, same character throughout, your real voice where it sings.'}
+function direct(){if(!$('u').value.trim()){alert('Add your Fluid username first — it is your free-taste key.');go(0);return}
+$('chat').innerHTML='<div class="bubble me">'+$('kind').value+': '+($('idea').value||'direct my piece')+'</div><div class="bubble"><b>Lille, director:</b><br>'+scriptText().replace(/\n/g,'<br>')+'<br><br>I may suggest — you direct the final. Your corrections always win and are never overridden. Approve, or tell me what to change. Uncertain lyric words will be checked with you, never invented.</div>';go(2)}
+function revise(){var r=$('reply').value.trim();if(!r)return;
+var fixed=[];
+['idea','lyrics'].forEach(function(id){var res=TalaCorrection.applyCorrection($(id).value,r);if(res.changed){$(id).value=res.text;fixed.push(res.correction.from+' \u2192 '+res.correction.to)}});
+var note=fixed.length?('Corrected everywhere: '+fixed.join(', ')+'. Script, preview and your saved copy now use the new name.'):'Folded into your script.';
+$('chat').innerHTML+='<div class="bubble me">'+r+'</div><div class="bubble"><b>Lille:</b> '+note+'<br><br>'+scriptText().replace(/\n/g,'<br>')+'<br><br>Approve when it reads right.</div>';$('reply').value=''}
+function ticketText(){return 'TALA FREE TASTE\nEmail for delivery: '+($('email').value.trim()||'(add email)')+'\nFluid username: '+$('u').value.trim()+'\n'+scriptText()+'\nFree preview: watched + downloaded on the page, watermarked. Directed clip: email me only after final drawing check passes.'}
+function ticket(){$('ticket').textContent=ticketText()}
+function downloadTicket(){var b=new Blob([ticketText()],{type:'text/plain'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='tala-my-script.txt';a.click()}
+function sendTicket(){location.href='mailto:kanugideontownsville@gmail.com?subject='+encodeURIComponent('TALA free taste — make mine, email me when ready — '+$('u').value.trim())+'&body='+encodeURIComponent(ticketText())}
+function price(){var t=+$('pkg').value+ +$('iter').value;$('total').textContent='TOTAL BEFORE GENERATION: $'+t+'\n'+$('pkg').selectedOptions[0].text+'\n'+$('iter').selectedOptions[0].text+'\nClean delivery, commercial licence included as rights exist. If it misses the agreed script, we redo it free or refund the making fee.'}
+function copyPay(){navigator.clipboard&&navigator.clipboard.writeText('0x48b15adaA6dC8171BD94468c6D3b999a6921B36B');$('copied').textContent='TALA pay address copied: 0x48b15adaA6dC8171BD94468c6D3b999a6921B36B — pay only after we confirm your exact total.'}
+function sendOrder(){var t=+$('pkg').value+ +$('iter').value;
+location.href='mailto:kanugideontownsville@gmail.com?subject='+encodeURIComponent('TALA order $'+t+' — '+$('u').value.trim())+'&body='+encodeURIComponent(ticketText()+'\n\nPAID FINISH: '+$('pkg').selectedOptions[0].text+' + '+$('iter').selectedOptions[0].text+' = $'+t+' total. Confirm plan + exact total before I pay via Fluid/WalletConnect.')}
+</script>
+
+<script src="../tala-correction.js"></script>
+<script>
+var pv={t0:0,raf:0};
+function previewWords(){var t=($('idea').value+' '+$('lyrics').value).trim();return (t||'Your story begins').split(/\s+/).slice(0,14)}
+function drawPreview(ts){var c=$('preview');if(!c)return;var x=c.getContext('2d');var W=c.width,H=c.height;
+if(!pv.t0)pv.t0=ts;var t=((ts-pv.t0)/1000)%6;var words=previewWords();
+var g=x.createRadialGradient(W/2,H*0.35,50,W/2,H/2,W*0.8);g.addColorStop(0,'#2a1806');g.addColorStop(1,'#000');x.fillStyle=g;x.fillRect(0,0,W,H);
+for(var i=0;i<28;i++){var px=(i*97)%W,py=H-((t*60+i*53)%H);x.beginPath();x.arc(px,py,2+(i%3),0,7);x.fillStyle='rgba(247,147,26,'+(0.25+0.5*Math.abs(Math.sin(t+i)))+')';x.fill()}
+x.beginPath();x.arc(W/2,H*0.42,90+18*Math.sin(t*3.14),0,7);x.strokeStyle='#f7931a';x.lineWidth=5;x.stroke();
+x.beginPath();x.arc(W/2,H*0.42,58,0,7);x.fillStyle='#f7931a';x.fill();
+x.fillStyle='#000';x.font='900 64px Inter,system-ui';x.textAlign='center';x.fillText('\u20bf',W/2,H*0.42+22);
+x.fillStyle='#fff';x.font='800 40px Inter,system-ui';
+var shown=words.slice(0,Math.max(1,Math.ceil(t/6*words.length)));
+var line='',lines=[];shown.forEach(function(w){if((line+' '+w).length>24){lines.push(line);line=w}else line=line?line+' '+w:w});if(line)lines.push(line);
+lines.slice(-3).forEach(function(l,i){x.fillText(l,W/2,H*0.68+i*50)});
+x.save();x.translate(W/2,H-56);x.rotate(-0.05);x.fillStyle='rgba(247,147,26,.75)';x.font='850 26px Inter,system-ui';x.fillText('TALA FREE TASTE',0,0);x.restore();
+if(t<5.95)pv.raf=requestAnimationFrame(drawPreview)}
+function playPreview(){pv.t0=0;cancelAnimationFrame(pv.raf);pv.raf=requestAnimationFrame(drawPreview)}
+function downloadPreview(){var c=$('preview');playPreview();
+if(c.captureStream&&window.MediaRecorder){var rec=new MediaRecorder(c.captureStream(30),{mimeType:'video/webm'});var chunks=[];
+rec.ondataavailable=function(e){chunks.push(e.data)};rec.onstop=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(chunks,{type:'video/webm'}));a.download='tala-free-taste.webm';a.click()};
+rec.start();setTimeout(function(){rec.stop()},5200)}
+else{var a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='tala-free-taste.png';a.click()}}
+var _go=go;go=function(n){_go(n);if(n===3){$('notifyTo').textContent=$('email').value.trim()||'you';playPreview()}};
+</script>
+</body></html>
+
+</body></html>
