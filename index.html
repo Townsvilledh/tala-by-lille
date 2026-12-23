@@ -334,7 +334,7 @@ var scenes=lines.length?lines.map(function(l,i){return 'Scene '+(i+1)+': lip-syn
 :'Scene 1: root image. Scene 2: pressure. Scene 3: turn. Scene 4: payoff — hero in front, world reacting.';
 return 'Format: '+$('kind').value+'\nIdea: '+($('idea').value.trim()||'(to direct together)')+'\n'+scenes+'\nStyle: living animation, same character throughout, your real voice where it sings.'}
 function direct(){if(!$('u').value.trim()){alert('Add your Fluid username first — it is your free-taste key.');go(0);return}
-$('chat').innerHTML='<div class="bubble me">'+$('kind').value+': '+($('idea').value||'direct my piece')+'</div><div class="bubble"><b>Lille, director:</b><br>'+scriptText().replace(/\n/g,'<br>')+'<br><br>Approve, or tell me what to change. Uncertain lyric words will be checked with you, never invented.</div>';go(2)}
+$('chat').innerHTML='<div class="bubble me">'+$('kind').value+': '+($('idea').value||'direct my piece')+'</div><div class="bubble"><b>Lille, director:</b><br>'+scriptText().replace(/\n/g,'<br>')+'<br><br>I may suggest — you direct the final. Your corrections always win and are never overridden. Approve, or tell me what to change. Uncertain lyric words will be checked with you, never invented.</div>';go(2)}
 function revise(){var r=$('reply').value.trim();if(!r)return;
 var fixed=[];
 ['idea','lyrics'].forEach(function(id){var res=TalaCorrection.applyCorrection($(id).value,r);if(res.changed){$(id).value=res.text;fixed.push(res.correction.from+' \u2192 '+res.correction.to)}});
