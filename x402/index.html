@@ -1,5 +1,7 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TALA by Lille — x402 text endpoints</title>
+<meta name="description" content="Directed-animation text verdicts agents buy mid-task, $0.01–$0.05 per call via x402.">
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta property="og:title" content="TALA by Lille — x402 text endpoints">
@@ -9,18 +11,83 @@
 <meta property="og:image" content="https://townsvilledh.github.io/tala-by-lille/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://townsvilledh.github.io/tala-by-lille/og-image.jpg">
-<style>body{background:#0a0a0a;color:#f5f0e8;font-family:Inter,system-ui,sans-serif;line-height:1.55}main{max-width:820px;margin:0 auto;padding:48px 20px}h1{color:#f7931a}a{color:#f7931a}code{background:#161310;padding:2px 6px;border-radius:6px}li{margin:.7em 0}.mut{color:#b8b0a0}.logo{width:min(260px,70vw);height:auto;display:block;margin:0 0 8px}</style></head><body><main>
-<img class="logo" src="../tala-logo.webp" alt="TALA by Lille — directed animation" width="528" height="470">
-<h1>TALA by Lille — x402 text shelf</h1>
-<p>Directed-animation text verdicts agents buy mid-task, paid per call in USDC on Base via x402 (exact scheme). Merchant receipt for our own service only; you sign from your own wallet. TALA never holds funds, keys or balances. Text only — no video generation sold per-call. Sales settle to the TALA wallet <code>0x48b15adaA6dC8171BD94468c6D3b999a6921B36B</code> on Base; net revenue splits 60% founder / 40% free-tier fund.</p>
-<ul>
-<li><code>GET /tala/treatment?idea=...&amp;format=music-video&amp;duration=60</code> — $0.05, one-page treatment: transformation sentence, theme gate, timed arc board</li>
-<li><code>GET /tala/scene-plan?idea=...&amp;scenes=6&amp;duration=60</code> — $0.02, beat sheet + scene cards (goal/obstacle/turn) + prompt recipe</li>
-<li><code>GET /tala/lyric-map?lines=9.52:line;27.8:hook</code> — $0.02, timestamped lyric lines to lip-sync/story scene anchors</li>
-<li><code>GET /tala/clip-verdict?clip=...</code> — $0.02, described clip scored against the 10-test direction scorecard</li>
-<li><code>GET /tala/character-lock?character=...&amp;style=3D%20animated</code> — $0.05, character-lock reference spec and drift-reject rules</li>
-<li><code>GET /tala/storyboard?idea=...&amp;frames=8&amp;duration=30</code> — $0.01, storyboard frame list with motion notes</li>
-</ul>
-<p>Base: <code>https://fluid-quote.kanugideontownsville.workers.dev</code>. Request without payment returns a 402 challenge with bazaar metadata; retry with a PAYMENT-SIGNATURE header. Invalid or missing params are not charged.</p>
-<p class="mut">Honest status: endpoints live 2026-12-20; Coinbase Bazaar catalogue indexing happens on first settled payment through the CDP facilitator. Proof-gated formats only; free-tier AI output is proof only, never commercial-safe. AI-directed service, rights-as-they-exist. <a href="../">Back to TALA by Lille</a></p>
-</main></body></html>
+<meta name="theme-color" content="#000000">
+<style>
+:root{--bg:#000;--fg:#fff;--mut:#a8a8a8;--dim:#6f6f6f;--org:#f7931a;--org2:#ffb347;--line:#232323;--r:20px}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--org);color:#000}
+a{color:var(--org);text-decoration:none}
+:focus-visible{outline:2px solid var(--org);outline-offset:3px;border-radius:6px}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+.glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(520px 320px at 85% -60px,rgba(247,147,26,.20),transparent 65%)}
+header{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;height:60px}
+.bar img{height:38px;width:auto;display:block}
+.bar .name{font-weight:800;font-size:.98rem}.bar .name span{color:var(--mut);font-weight:500}
+.bar nav{margin-left:auto}
+.btn{display:inline-flex;align-items:center;background:linear-gradient(180deg,var(--org2),var(--org) 55%,#e07f0e);color:#160c00;font-weight:800;border-radius:999px;padding:9px 18px;font-size:.88rem;box-shadow:0 8px 28px rgba(247,147,26,.28),inset 0 1px 0 rgba(255,255,255,.45)}
+.hero{position:relative;padding:52px 0 8px}
+.hero .wrap{position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--org);letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;font-weight:800}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--org);border-radius:2px}
+h1{font-size:clamp(2.3rem,8vw,3.8rem);line-height:1.03;letter-spacing:-.03em;font-weight:850;margin:16px 0 14px}
+h1 .o{color:var(--org)}
+.lede{color:var(--mut);font-size:1.08rem;max-width:36rem}
+.lede strong{color:#fff}
+.trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;color:var(--dim);font-size:.86rem;font-weight:600}
+.trust span::before{content:"✓ ";color:var(--org);font-weight:800}
+main{padding:34px 0 20px}
+.ep{display:grid;gap:12px}
+.card{background:linear-gradient(180deg,#121212,#080808);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.card .top{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+.card h2{font-size:1.05rem;letter-spacing:-.01em}
+.price{color:var(--org);font-weight:850;font-size:1.25rem;white-space:nowrap}
+.card p{color:var(--mut);font-size:.93rem;margin-top:5px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82rem;color:#e8e8e8;background:#000;border:1px solid #262626;border-radius:10px;padding:9px 12px;display:block;margin-top:13px;overflow-x:auto;white-space:nowrap}
+.note{border:1px solid var(--line);border-radius:var(--r);background:#080808;padding:20px 22px;margin-top:14px;color:var(--mut);font-size:.92rem}
+.note p+p{margin-top:10px}
+.note code{display:inline;padding:2px 7px;border-radius:6px;white-space:normal;word-break:break-all}
+.status{display:flex;gap:12px;align-items:flex-start;border:1px solid rgba(247,147,26,.35);background:linear-gradient(180deg,rgba(247,147,26,.10),rgba(247,147,26,.03));border-radius:var(--r);padding:16px 18px;font-size:.94rem;margin-top:14px}
+.status b{color:var(--org);white-space:nowrap}
+footer{border-top:1px solid var(--line);margin-top:44px;padding:28px 0 40px;color:var(--dim);font-size:.88rem}
+footer img{height:44px;width:auto;display:block;margin-bottom:14px}
+@media(min-width:760px){.ep{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<header><div class="wrap bar">
+<img src="../tala-logo.webp" alt="TALA by Lille" width="528" height="470">
+<div class="name">TALA <span>by Lille</span></div>
+<nav><a class="btn" href="../">← TALA home</a></nav>
+</div></header>
+
+<div class="hero"><div class="glow"></div><div class="wrap">
+<p class="eyebrow">For agents · x402</p>
+<h1>Directed-text verdicts.<br><span class="o">$0.01–$0.05 a call.</span></h1>
+<p class="lede">Bought mid-task, paid per call in <strong>USDC on Base</strong> via x402 (exact scheme). Text only — no video generation sold per-call.</p>
+<div class="trust"><span>You sign from your own wallet</span><span>TALA never holds funds, keys or balances</span><span>Invalid params not charged</span></div>
+</div></div>
+
+<main class="wrap">
+<div class="ep">
+<div class="card"><div class="top"><h2>Treatment</h2><div class="price">$0.05</div></div><p>One-page treatment: transformation sentence, theme gate, timed arc board.</p><code>GET /tala/treatment?idea=...&amp;format=music-video&amp;duration=60</code></div>
+<div class="card"><div class="top"><h2>Character lock</h2><div class="price">$0.05</div></div><p>Character-lock reference spec and drift-reject rules.</p><code>GET /tala/character-lock?character=...&amp;style=3D%20animated</code></div>
+<div class="card"><div class="top"><h2>Scene plan</h2><div class="price">$0.02</div></div><p>Beat sheet + scene cards (goal / obstacle / turn) + prompt recipe.</p><code>GET /tala/scene-plan?idea=...&amp;scenes=6&amp;duration=60</code></div>
+<div class="card"><div class="top"><h2>Lyric map</h2><div class="price">$0.02</div></div><p>Timestamped lyric lines to lip-sync / story scene anchors.</p><code>GET /tala/lyric-map?lines=9.52:line;27.8:hook</code></div>
+<div class="card"><div class="top"><h2>Clip verdict</h2><div class="price">$0.02</div></div><p>Described clip scored against the 10-test direction scorecard.</p><code>GET /tala/clip-verdict?clip=...</code></div>
+<div class="card"><div class="top"><h2>Storyboard</h2><div class="price">$0.01</div></div><p>Storyboard frame list with motion notes.</p><code>GET /tala/storyboard?idea=...&amp;frames=8&amp;duration=30</code></div>
+</div>
+
+<div class="note">
+<p><strong style="color:#fff">Base:</strong> <code>https://fluid-quote.kanugideontownsville.workers.dev</code></p>
+<p>Request without payment returns a 402 challenge with bazaar metadata; retry with a PAYMENT-SIGNATURE header. Invalid or missing params are not charged.</p>
+<p>Merchant receipt for our own service only. Sales settle to the TALA wallet <code>0x48b15adaA6dC8171BD94468c6D3b999a6921B36B</code> on Base; net revenue splits 60% founder / 40% free-tier fund.</p>
+</div>
+
+<div class="status"><b>Honest status</b><span>Endpoints live 2026-12-20; Coinbase Bazaar catalogue indexing happens on first settled payment through the CDP facilitator. Proof-gated formats only; free-tier AI output is proof only, never commercial-safe. AI-directed service, rights-as-they-exist.</span></div>
+</main>
+
+<footer><div class="wrap">
+<img src="../tala-logo.webp" alt="TALA by Lille" width="528" height="470">
+<p><a href="../">Back to TALA by Lille</a> — directed animation, $1–$30, total price first.</p>
+</div></footer>
+</body></html>
