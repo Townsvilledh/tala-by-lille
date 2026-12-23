@@ -1,320 +1,227 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TALA by Lille — directed animation</title>
-<meta name="description" content="TALA by Lille: directed AI animation. Free door, free taste, paid finish $1–$30. Global enquiries and waitlist open; proof in progress.">
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta property="og:title" content="TALA by Lille — directed animation">
-<meta property="og:description" content="Anything visual, directed frame by frame. Free door, free taste, paid finish $1–$30.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://townsvilledh.github.io/tala-by-lille/">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TALA by Lille — anything visual, directed</title>
+<meta name="description" content="Anything visual, directed frame by frame. Free taste, paid finish $1–$30, total price first.">
+<link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="TALA by Lille — anything visual, directed">
+<meta property="og:description" content="Prompt it. Direct it. Watch it. Free taste, $1–$30 finish.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://townsvilledh.github.io/tala-by-lille/">
 <meta property="og:image" content="https://townsvilledh.github.io/tala-by-lille/og-image.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://townsvilledh.github.io/tala-by-lille/og-image.jpg">
-<meta name="theme-color" content="#000000">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000">
 <style>
-:root{--bg:#000;--fg:#fff;--mut:#a8a8a8;--dim:#6f6f6f;--org:#f7931a;--org2:#ffb347;--card:#0d0d0d;--line:#232323;--r:20px}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-::selection{background:var(--org);color:#000}
-a{color:var(--org);text-decoration:none}
-:focus-visible{outline:2px solid var(--org);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-/* ambient gloss — two static gradients, no blur filters (A12) */
-.glow{position:absolute;inset:0;pointer-events:none;background:
- radial-gradient(560px 340px at 85% -60px,rgba(247,147,26,.20),transparent 65%),
- radial-gradient(420px 300px at -80px 320px,rgba(247,147,26,.07),transparent 65%)}
-/* header */
-header{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:12px;height:60px}
-.bar img{height:38px;width:auto;display:block}
-.bar .name{font-weight:800;letter-spacing:.02em;font-size:.98rem}
-.bar .name span{color:var(--mut);font-weight:500}
-.bar nav{margin-left:auto;display:flex;gap:22px;align-items:center}
-.bar nav a{color:var(--mut);font-size:.9rem;font-weight:600}
-.bar nav a:hover{color:#fff}
-.bar nav a.btn{color:#160c00}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(180deg,var(--org2),var(--org) 55%,#e07f0e);color:#160c00;font-weight:800;border:0;border-radius:999px;padding:13px 26px;font-size:.98rem;cursor:pointer;box-shadow:0 8px 28px rgba(247,147,26,.28),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .15s ease,box-shadow .15s ease}
-.btn:hover{transform:translateY(-1px);box-shadow:0 12px 34px rgba(247,147,26,.38),inset 0 1px 0 rgba(255,255,255,.45)}
-.btn:active{transform:none}
-.btn.small{padding:9px 18px;font-size:.88rem}
-.btn.ghost{background:rgba(255,255,255,.04);color:#fff;border:1px solid #333;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
-/* hero */
-.hero{position:relative;padding:40px 0 36px}
-.hero .wrap{position:relative;display:grid;gap:36px}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--org);letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;font-weight:800}
-.eyebrow::before{content:"";width:22px;height:2px;background:var(--org);border-radius:2px}
-h1{font-size:clamp(2.6rem,9vw,4.6rem);line-height:1.02;letter-spacing:-.03em;font-weight:850;margin:16px 0 14px}
-h1 .o{color:var(--org)}
-.lede{font-size:1.13rem;color:var(--mut);max-width:min(34rem,100%)}
-.lede strong{color:#fff}
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin:20px 0 22px}
-.chip{font-size:.82rem;font-weight:600;color:#e8e8e8;border:1px solid #2b2b2b;background:linear-gradient(180deg,#141414,#0a0a0a);padding:7px 13px;border-radius:999px;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
-.cta{display:flex;gap:10px}.cta .btn{flex:1;padding:13px 10px;white-space:nowrap}
-.trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;color:var(--dim);font-size:.86rem;font-weight:600}
-.trust span::before{content:"✓ ";color:var(--org);font-weight:800}
-/* viewfinder frame around exact logo */
-.frame{position:relative;border:1px solid #2a2a2a;border-radius:24px;background:radial-gradient(120% 120% at 50% 0%,#141414,#000 70%);padding:34px 28px 22px;box-shadow:0 30px 70px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.09)}
-.frame img{width:min(330px,78vw);height:auto;display:block;margin:0 auto}
-.frame figcaption{text-align:center;color:var(--dim);font-size:.82rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-top:16px}
-.corner{position:absolute;width:22px;height:22px;border:2px solid var(--org);opacity:.9}
-.corner.tl{top:12px;left:12px;border-right:0;border-bottom:0;border-radius:8px 0 0 0}
-.corner.tr{top:12px;right:12px;border-left:0;border-bottom:0;border-radius:0 8px 0 0}
-.corner.bl{bottom:12px;left:12px;border-right:0;border-top:0;border-radius:0 0 0 8px}
-.corner.br{bottom:12px;right:12px;border-left:0;border-top:0;border-radius:0 0 8px 0}
-.rec{position:absolute;top:18px;right:44px;display:flex;align-items:center;gap:6px;font-size:.7rem;font-weight:800;letter-spacing:.18em;color:var(--mut)}
-.rec i{width:8px;height:8px;border-radius:50%;background:var(--org);box-shadow:0 0 10px var(--org)}
-/* sections */
-section{padding:44px 0 8px}
-h2{font-size:clamp(1.55rem,5vw,2.2rem);letter-spacing:-.02em;font-weight:850;line-height:1.12}
-h2 .o{color:var(--org)}
-.sub{color:var(--mut);margin:10px 0 24px;max-width:38rem}
-.status{display:flex;gap:12px;align-items:flex-start;border:1px solid rgba(247,147,26,.35);background:linear-gradient(180deg,rgba(247,147,26,.10),rgba(247,147,26,.03));border-radius:var(--r);padding:16px 18px;font-size:.94rem;color:#e8e8e8}
-.status b{color:var(--org);white-space:nowrap}
-.grid{display:grid;gap:12px}
-.card{background:linear-gradient(180deg,#121212,#080808);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
-.card h3{font-size:1.02rem;margin-bottom:6px}
-.card p{color:var(--mut);font-size:.93rem}
-.num{font-size:.78rem;font-weight:850;color:var(--org);letter-spacing:.2em;margin-bottom:14px;display:block}
-.step .num{font-size:1.9rem;letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1.5px var(--org)}
-/* ladder */
-.ladder .card{position:relative}
-.ladder .tag{position:absolute;top:18px;right:18px;font-size:.68rem;font-weight:850;letter-spacing:.16em;text-transform:uppercase;color:#000;background:var(--org);border-radius:999px;padding:4px 10px}
-.ladder .free{color:var(--org);font-size:1.6rem;font-weight:850;letter-spacing:-.02em}
-.fund{margin-top:14px;border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;background:#080808}
-.fund small{color:var(--dim);font-weight:600}
-/* packages */
-.pkgs{display:grid;gap:12px}
-.pkg{display:flex;align-items:center;gap:18px;background:linear-gradient(180deg,#121212,#080808);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
-.pkg.hot{border-color:rgba(247,147,26,.55);background:linear-gradient(180deg,rgba(247,147,26,.13),rgba(247,147,26,.02))}
-.price{font-size:2rem;font-weight:850;letter-spacing:-.03em;color:var(--org);min-width:92px}
-.price small{font-size:.8rem;color:var(--mut);font-weight:700;letter-spacing:0}
-.pkg h3{font-size:1rem}
-.pkg p{color:var(--mut);font-size:.9rem}
-.pkg .ex{color:var(--dim);font-size:.84rem;margin-top:2px}
-details{border:1px solid var(--line);border-radius:var(--r);background:#080808;margin-top:14px}
-summary{cursor:pointer;padding:16px 20px;font-weight:700;font-size:.94rem;list-style:none;display:flex;justify-content:space-between;align-items:center}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--org);font-size:1.2rem;font-weight:800}
-details[open] summary::after{content:"–"}
-details .in{padding:0 20px 18px;color:var(--mut);font-size:.9rem}
-details .in p+p{margin-top:10px}
-/* x402 */
-.shelf{display:grid;gap:8px;margin-top:6px}
-.shelf div{display:flex;justify-content:space-between;gap:14px;border:1px solid var(--line);background:#080808;border-radius:14px;padding:13px 16px;font-size:.92rem}
-.shelf code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#e8e8e8;font-size:.88rem}
-.shelf b{color:var(--org);white-space:nowrap}
-/* form */
-form{display:grid;gap:14px;margin-top:6px}
-label{font-size:.86rem;font-weight:700;color:#e8e8e8;display:grid;gap:7px}
-input,select,textarea{width:100%;padding:14px 16px;border-radius:14px;border:1px solid #2b2b2b;background:linear-gradient(180deg,#101010,#070707);color:#fff;font:inherit;font-size:1rem;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--org);box-shadow:0 0 0 3px rgba(247,147,26,.22)}
-.privacy{color:var(--dim);font-size:.84rem}
-footer{border-top:1px solid var(--line);margin-top:56px;padding:30px 0 110px;color:var(--dim);font-size:.88rem}
-footer .wrap{display:grid;gap:14px}
-footer img{height:44px;width:auto}
-/* mobile sticky CTA */
-.dock{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;display:flex;align-items:center;gap:14px;background:rgba(12,12,12,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #2b2b2b;border-radius:999px;padding:8px 8px 8px 20px;box-shadow:0 18px 44px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.08)}
-.dock .p{font-weight:850}.dock .p span{color:var(--dim);font-weight:600;font-size:.82rem;display:block;line-height:1.2}
-.dock .btn{margin-left:auto}
-@media(min-width:760px){
- .hero .wrap{grid-template-columns:1.15fr .85fr;align-items:center}
- .grid.c3{grid-template-columns:repeat(3,1fr)}
- .grid.c4{grid-template-columns:repeat(4,1fr)}
- .pkgs{grid-template-columns:repeat(2,1fr)}
- .pkg.wide{grid-column:span 2}
- .dock{display:none}
- footer{padding-bottom:40px}
- form{grid-template-columns:1fr 1fr}
- form .full{grid-column:span 2}
+:root{--o:#f7931a;--o2:#ffb347;--mut:#a8a8a8;--dim:#737373;--line:#262626}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:#000;color:#fff;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:var(--o);text-decoration:none}img{max-width:100%}
+.wrap{width:min(1120px,100%);margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:30;background:rgba(0,0,0,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:10px;height:56px}.bar img{height:34px;width:auto}
+.bar b{font-size:.95rem}.bar b span{color:var(--mut);font-weight:500}
+.bar nav{margin-left:auto;display:flex;gap:18px;align-items:center}.bar nav a{color:var(--mut);font-size:.9rem;font-weight:650}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 22px;border:0;border-radius:999px;background:linear-gradient(180deg,var(--o2),var(--o) 58%,#e07f0e);color:#160c00;font-weight:850;font-size:.97rem;cursor:pointer;box-shadow:0 10px 30px rgba(247,147,26,.30),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn.ghost{background:rgba(255,255,255,.05);color:#fff;border:1px solid #363636;box-shadow:inset 0 1px 0 rgba(255,255,255,.09)}
+.btn.small{min-height:40px;padding:8px 16px;font-size:.87rem;color:#160c00}
+/* HERO — prompt front, proof behind */
+.hero{position:relative;padding:26px 0 8px;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(560px 320px at 88% -70px,rgba(247,147,26,.24),transparent 65%),radial-gradient(420px 280px at -90px 340px,rgba(247,147,26,.09),transparent 65%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;gap:22px}.hero .wrap>*{min-width:0}
+.eyebrow{color:var(--o);letter-spacing:.22em;text-transform:uppercase;font-size:.7rem;font-weight:850}
+h1{font-size:clamp(2.3rem,10vw,4.4rem);overflow-wrap:break-word;line-height:.98;letter-spacing:-.035em;font-weight:900;margin:10px 0}
+h1 .o{color:var(--o)} .lede{color:var(--mut);font-size:1.02rem;max-width:32rem}
+.promptbox{margin-top:18px;background:linear-gradient(180deg,rgba(247,147,26,.13),rgba(255,255,255,.03));border:1px solid rgba(247,147,26,.5);border-radius:22px;padding:10px;box-shadow:0 24px 60px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.14)}
+.promptbox textarea{width:100%;min-height:76px;resize:vertical;border:0;background:transparent;color:#fff;font:inherit;font-size:1.05rem;padding:10px;outline:none}
+.promptbox textarea::placeholder{color:#8a8a8a}
+.promptrow{display:flex;gap:8px;align-items:center}.promptrow .btn{flex:1}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;font-size:.82rem;font-weight:650;color:#eee;border:1px solid #2d2d2d;background:linear-gradient(180deg,#161616,#090909);padding:8px 13px;border-radius:999px;cursor:pointer}
+.chip.on{border-color:var(--o);color:var(--o)}
+.trust{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;color:var(--dim);font-size:.84rem;font-weight:650}
+.trust span:before{content:"✓ ";color:var(--o);font-weight:900}
+/* proof */
+.proof{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:10px;min-width:0}
+.proof figure{position:relative;border-radius:20px;overflow:hidden;border:1px solid #2c2c2c;background:#0a0a0a;box-shadow:0 24px 55px rgba(0,0,0,.65)}
+.proof img{display:block;width:100%;height:100%;object-fit:cover}
+.proof .wide{grid-column:span 2;aspect-ratio:16/7}.proof .tall{aspect-ratio:3/4}
+.proof figcaption{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);padding:6px 11px;border-radius:999px;font-size:.76rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.proof figcaption b{color:var(--o)}
+.logoCard{display:grid;place-items:center;padding:18px;background:radial-gradient(120% 120% at 50% 0,#181818,#000 72%)}
+.logoCard img{width:min(190px,70%);height:auto;object-fit:contain}
+section{padding:34px 0 4px}h2{font-size:clamp(1.6rem,6vw,2.35rem);line-height:1.05;letter-spacing:-.025em;font-weight:900}h2 .o{color:var(--o)}
+.sub{color:var(--mut);margin:8px 0 18px;max-width:36rem}
+.steps3{display:grid;gap:10px}
+.card{background:linear-gradient(180deg,#131313,#070707);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.card .n{font-size:1.7rem;font-weight:900;color:transparent;-webkit-text-stroke:1.4px var(--o)}
+.card h3{margin:6px 0 4px}.card p{color:var(--mut);font-size:.93rem}
+.pkgs{display:grid;gap:10px}
+.pkg{display:flex;align-items:center;gap:16px;background:linear-gradient(180deg,#131313,#070707);border:1px solid var(--line);border-radius:20px;padding:16px 18px}
+.pkg.hot{border-color:rgba(247,147,26,.6);background:linear-gradient(180deg,rgba(247,147,26,.15),rgba(247,147,26,.02))}
+.price{font-size:1.9rem;font-weight:900;color:var(--o);min-width:78px;letter-spacing:-.03em}.price small{font-size:.75rem;color:var(--mut)}
+.pkg h3{font-size:1rem}.pkg p{color:var(--mut);font-size:.89rem}
+details{border:1px solid var(--line);border-radius:18px;background:#080808;margin-top:12px}
+summary{cursor:pointer;padding:15px 18px;font-weight:750;list-style:none;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--o);font-weight:900}
+details .in{padding:0 18px 16px;color:var(--mut);font-size:.9rem}details .in p+p{margin-top:9px}
+.shelf{display:grid;gap:8px}.shelf div{display:flex;justify-content:space-between;border:1px solid var(--line);background:#080808;border-radius:14px;padding:12px 15px}
+.shelf code{font-family:ui-monospace,Menlo,monospace}.shelf b{color:var(--o)}
+/* studio */
+.studio{background:linear-gradient(180deg,rgba(247,147,26,.11),#050505 42%);border:1px solid rgba(247,147,26,.5);border-radius:26px;padding:18px;box-shadow:0 26px 64px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.13)}
+.steps{display:flex;gap:6px;margin:16px 0}.steps i{flex:1;height:5px;border-radius:99px;background:#282828}.steps i.on{background:var(--o)}
+.panel{display:none}.panel.on{display:block}
+label{font-size:.87rem;font-weight:750;display:grid;gap:7px}
+input,select,textarea{width:100%;min-height:52px;padding:13px 15px;border-radius:14px;border:1px solid #2d2d2d;background:linear-gradient(180deg,#111,#070707);color:#fff;font:inherit;font-size:1rem}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--o);box-shadow:0 0 0 3px rgba(247,147,26,.22)}
+.small{color:var(--mut);font-size:.9rem}.row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.row .btn{flex:1;min-width:140px}
+.chat{display:grid;gap:9px;margin:13px 0}.bubble{max-width:90%;padding:12px 14px;border-radius:17px;background:#171717;border:1px solid #2b2b2b;overflow-wrap:anywhere}
+.bubble.me{justify-self:end;background:rgba(247,147,26,.16);border-color:rgba(247,147,26,.42)}.bubble b{color:var(--o)}
+.ticket{border:1px dashed var(--o);border-radius:17px;padding:16px;background:#0a0a0a;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9rem}
+#preview{width:100%;aspect-ratio:1;border-radius:18px;border:1px solid #333;background:#000;box-shadow:0 18px 44px rgba(0,0,0,.6)}
+form{display:grid;gap:12px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 104px;color:var(--dim);font-size:.88rem}
+footer img{height:42px;width:auto;margin-bottom:12px}
+.dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:12px;background:rgba(12,12,12,.9);backdrop-filter:blur(14px);border:1px solid #303030;border-radius:999px;padding:7px 7px 7px 18px;box-shadow:0 18px 44px rgba(0,0,0,.68)}
+.dock b{line-height:1.15}.dock span{display:block;color:var(--dim);font-size:.78rem;font-weight:600}.dock .btn{margin-left:auto;min-height:46px}
+/* DESKTOP — distinct: split hero, proof right, 3-col, no dock */
+@media(min-width:900px){
+ .wrap{padding:0 28px}.hero{padding:52px 0 18px}.hero .wrap{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);align-items:center;gap:44px}
+ .proof .wide{aspect-ratio:16/8}.steps3{grid-template-columns:repeat(3,1fr)}
+ .pkgs{grid-template-columns:repeat(2,1fr)}.pkg.wide{grid-column:span 2}
+ .shelf{grid-template-columns:repeat(3,1fr)}form{grid-template-columns:1fr 1fr}form .full{grid-column:span 2}
+ .dock{display:none}footer{padding-bottom:42px}.studio{padding:26px}
 }
-@media(max-width:759px){.bar nav a:not(.btn){display:none}}
-
-.studio{background:linear-gradient(180deg,#141414,#050505);border:1px solid rgba(247,147,26,.45);border-radius:26px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
-.steps{display:flex;gap:6px;margin:18px 0}.steps i{flex:1;height:5px;border-radius:99px;background:#262626}.steps i.on{background:var(--org)}
-.panel{display:none}.panel.on{display:block}.chat{display:grid;gap:10px;margin:14px 0}.bubble{max-width:88%;padding:13px 15px;border-radius:18px;background:#171717;border:1px solid #2a2a2a}.bubble.me{justify-self:end;background:rgba(247,147,26,.16);border-color:rgba(247,147,26,.4)}.bubble b{color:var(--org)}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.row .btn{flex:1;min-width:150px}
-.ticket{border:1px dashed var(--org);border-radius:18px;padding:18px;background:#0a0a0a;white-space:pre-wrap;word-break:break-word;font-size:.92rem}
-.wm{position:relative;overflow:hidden;border-radius:18px;background:radial-gradient(120% 120% at 50% 0,#1c1206,#000);border:1px solid #333;min-height:150px;display:grid;place-items:center;text-align:center;padding:24px}.wm:after{content:"TALA FREE TASTE • WATERMARKED PROOF";position:absolute;inset:auto -20px 18px;color:rgba(247,147,26,.55);font-weight:850;letter-spacing:.18em;transform:rotate(-6deg)}
-select.pkgpick{margin-top:10px}.small{color:var(--mut);font-size:.9rem}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
-</style>
-<style>
-/* compact glossy mobile — prompt-first, no text walls */
-.hero{padding:22px 0 18px} h1{font-size:clamp(2.2rem,8vw,4rem)} .lede{font-size:1rem}
-.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.chip{white-space:nowrap}
-section{padding:28px 0 4px}.sub{margin-bottom:16px}.card,.pkg{padding:16px 18px}
-.studio{padding:18px;background:linear-gradient(180deg,rgba(247,147,26,.10),#050505 45%);box-shadow:0 24px 60px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.12)}
-#preview{aspect-ratio:1;object-fit:cover;box-shadow:0 18px 44px rgba(0,0,0,.6)}
-.btn{min-height:52px} input,select,textarea{min-height:52px}
-.frame{padding:22px 20px 16px}.frame img{width:min(240px,62vw)}
+@media(max-width:899px){.bar nav a:not(.btn){display:none}}
+@media(max-width:380px){.wrap{padding:0 14px}h1{font-size:2.35rem}.price{min-width:66px;font-size:1.65rem}.pkg{gap:12px;padding:15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
-<header><div class="wrap bar">
-<img src="tala-logo.webp" alt="TALA by Lille" width="528" height="470">
-<div class="name">TALA <span>by Lille</span></div>
-<nav><a href="#how">How it works</a><a href="#packages">Packages</a><a href="x402/">For agents</a><a class="btn small" href="#studio">Direct yours</a></nav>
-</div></header>
+<header><div class="wrap bar"><img src="tala-logo.webp" alt="TALA by Lille"><b>TALA <span>by Lille</span></b>
+<nav><a href="#proof">Proof</a><a href="#packages">Prices</a><a href="x402/">Agents</a><a class="btn small" href="studio/">Direct yours</a></nav></div></header>
 
-<div class="hero"><div class="glow"></div><div class="wrap">
+<div class="hero"><div class="wrap">
 <div>
 <p class="eyebrow">Directed animation</p>
-<h1>Anything visual.<br>Directed <span class="o">frame<br>by frame.</span></h1>
-<p class="lede">For any creator — music, series, movie, Facebook ad, status, comic, flyer, image or animation. The artist work you see is an example only. Lille directs to a 100 standard: visuals first, lip-sync exact where the piece needs it, character consistent scene to scene.</p>
-<div class="chips" aria-label="Formats">
-<span class="chip">Movie</span><span class="chip">Series</span><span class="chip">Music video</span><span class="chip">Lyric clip</span><span class="chip">Ad</span><span class="chip">Facebook ad</span><span class="chip">TikTok</span><span class="chip">WhatsApp status</span><span class="chip">Animated image</span><span class="chip">Documentary</span><span class="chip">Comic</span><span class="chip">Flyer</span><span class="chip">Image</span>
+<h1>Anything visual.<br>Directed <span class="o">frame by frame.</span></h1>
+<p class="lede">Movie, series, music, ad, status, comic, flyer, image. You direct. Lille directs it to life.</p>
+<div class="promptbox">
+<textarea id="heroPrompt" placeholder="Describe the visual in your head…" aria-label="Your idea"></textarea>
+<div class="promptrow"><button class="btn" onclick="startFromHero()">Direct it — free taste</button></div>
 </div>
-<div class="cta"><a class="btn" href="#studio">Direct yours free</a><a class="btn ghost" href="#packages">Packages $1–$30</a></div>
-<div class="trust"><span>No Lille download required</span><span>Script approved first</span><span>Total price before generation</span></div>
+<div class="chips" id="formatChips">
+<button class="chip on">Animation</button><button class="chip">Music video</button><button class="chip">Movie</button><button class="chip">Series</button><button class="chip">Facebook ad</button><button class="chip">TikTok</button><button class="chip">WhatsApp status</button><button class="chip">Comic</button><button class="chip">Flyer</button><button class="chip">Image</button>
 </div>
-<figure class="frame"><span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span><span class="rec"><i></i>REC</span>
-<img src="tala-logo.webp" alt="TALA by Lille — directed animation" width="528" height="470">
-<figcaption>Directed performance, not prompt-to-clip</figcaption></figure>
+<div class="trust"><span>Free taste</span><span>You approve the script</span><span>Total price first · $1–$30</span></div>
+</div>
+<div class="proof" id="proof">
+<figure class="wide"><img src="proof/proof-mirror.webp" alt="Directed mirror scene proof"><figcaption><b>Proof</b> · quiet emotion</figcaption></figure>
+<figure class="tall"><img src="proof/proof-court.webp" alt="Directed court scene wardrobe proof"><figcaption><b>Proof</b> · character lock</figcaption></figure>
+<figure class="tall logoCard"><img src="tala-logo.webp" alt="TALA by Lille"><figcaption>Directed, not prompt-to-clip</figcaption></figure>
+<figure class="wide"><img src="proof/proof-opening.webp" alt="Directed opening scene proof"><figcaption><b>Proof</b> · lip-sync performance</figcaption></figure>
+</div>
 </div></div>
 
 <main class="wrap">
-<div class="status"><b>Start free</b><span>See an animated preview of your idea right here, free. Your directed clip is then made for you and we email you when it is ready. Free preview carries a watermark; paid finish is clean and ready to use.</span></div>
-
-<section id="how">
-<p class="eyebrow">How it works</p>
-<h2>Director and client.<br><span class="o">You approve twice.</span></h2>
-<p class="sub">Start on the web. Lille runs in the background; installing her later is optional.</p>
-<div class="grid c4">
-<div class="card step"><span class="num">01</span><h3>Drop it in</h3><p>MP3, script, product or footage. Lyrics decoded word-exact; uncertain words checked with you.</p></div>
-<div class="card step"><span class="num">02</span><h3>Talk it through</h3><p>The full picture, as director and client — story, character, every directed action.</p></div>
-<div class="card step"><span class="num">03</span><h3>Approve</h3><p>Script before any visuals. Plan and total price before generation. You see the full price first.</p></div>
-<div class="card step"><span class="num">04</span><h3>Directed delivery</h3><p>Free taste: watermarked proof. Paid finish: clean delivery, commercial licence as rights exist.</p></div>
-</div>
-</section>
-
 <section>
-<p class="eyebrow">The standard</p>
-<h2>Every scene routed<br>to its <span class="o">strength.</span></h2>
-<div class="grid c3" style="margin-top:24px">
-<div class="card"><span class="num">LIP-SYNC</span><h3>Audio-driven</h3><p>The mouth performs your real vocal, syllable by syllable. Your real voice, word by word.</p></div>
-<div class="card"><span class="num">EMOTION</span><h3>Quiet direction</h3><p>Mirror-close moments where expression carries the line — the wave-off, the count, the grind.</p></div>
-<div class="card"><span class="num">WORLD</span><h3>Clean cinematic</h3><p>Character lock holds face, hair and wardrobe across scenes. Your logo composited exact, every frame.</p></div>
+<h2>Prompt. Approve. <span class="o">Watch.</span></h2>
+<div class="steps3" style="margin-top:18px">
+<div class="card"><span class="n">01</span><h3>Drop it in</h3><p>Prompt, MP3, script, product or footage.</p></div>
+<div class="card"><span class="n">02</span><h3>Direct together</h3><p>Lille suggests. You direct the final. Corrections win.</p></div>
+<div class="card"><span class="n">03</span><h3>Approve, then watch</h3><p>Script first. Total price first. Free taste watermarked; paid finish clean.</p></div>
 </div>
-</section>
-
-<section>
-<p class="eyebrow">The ladder</p>
-<h2>Free door. Free taste.<br><span class="o">Paid finish.</span></h2>
-<div class="grid c3 ladder" style="margin-top:24px">
-<div class="card"><span class="tag">Free</span><div class="free">Door</div><h3>This page</h3><p>Fluid wallet signup, treatment and scene-plan text.</p></div>
-<div class="card"><span class="tag">Free</span><div class="free">Taste</div><h3>One proof clip</h3><p>Watermarked, up to 5 seconds, one per Fluid username. No commercial licence. Made for you after you approve the script.</p></div>
-<div class="card"><span class="tag">$1–$30</span><div class="free">Finish</div><h3>Clean delivery</h3><p>Commercial licence as rights exist, made clean, ready to use.</p></div>
-</div>
-<div class="fund"><strong>Every paid finish funds free first clips</strong> for creators with no money.</div>
 </section>
 
 <section id="packages">
-<p class="eyebrow">Packages</p>
-<h2>Total price first.<br><span class="o">Nothing after.</span></h2>
-<p class="sub">Prices match the work and the result — small piece, small price; directed minute, $30 max. Approved before generation. Longer film and series quoted per finished minute, total agreed first.</p>
+<p class="eyebrow">Prices</p><h2>Total first. <span class="o">$30 max.</span></h2>
+<p class="sub">Price matches the work. Approved before anything is made.</p>
 <div class="pkgs">
-<div class="pkg"><div class="price">$1</div><div><h3>Try Clip</h3><p>≤5s animated clip · 720p · 1 re-roll · commercial licence as rights exist</p><p class="ex">WhatsApp-status image, TikTok hook</p></div></div>
-<div class="pkg"><div class="price">$5</div><div><h3>Scene Pack</h3><p>6×5s clips · one character lock · both aspects</p><p class="ex">Facebook-ad variants, lyric scene pack</p></div></div>
-<div class="pkg hot"><div class="price">$20</div><div><h3>Directed Teaser</h3><p>≤30s · 1080p · treatment + character lock + lip-sync · 2 revision rounds</p><p class="ex">Ad master, series teaser</p></div></div>
-<div class="pkg"><div class="price">$25</div><div><h3>Directed Clip</h3><p>≤45s · 3 aspects · captions · 2 revision rounds</p><p class="ex">Directed TikTok, full ad with cutdowns</p></div></div>
-<div class="pkg wide"><div class="price">$30<small> max</small></div><div><h3>Directed Minute</h3><p>≤60s · all aspects + 15s cutdown · 2 revision rounds</p><p class="ex">Movie scene, series cold open, music clip</p></div></div>
+<div class="pkg"><div class="price">$1</div><div><h3>Try Clip</h3><p>≤5s · status, TikTok hook</p></div></div>
+<div class="pkg"><div class="price">$5</div><div><h3>Scene Pack</h3><p>6×5s · ad variants, lyric scenes</p></div></div>
+<div class="pkg hot"><div class="price">$20</div><div><h3>Directed Teaser</h3><p>≤30s · lip-sync · ad master, series teaser</p></div></div>
+<div class="pkg"><div class="price">$25</div><div><h3>Directed Clip</h3><p>≤45s · 3 aspects · captions</p></div></div>
+<div class="pkg wide"><div class="price">$30<small> max</small></div><div><h3>Directed Minute</h3><p>≤60s · movie scene, cold open, music clip. Longer work quoted per finished minute, total agreed first.</p></div></div>
 </div>
-<details><summary>How payment works</summary><div class="in">
-<p>Total price is shown and approved before generation; payment is taken at that approval gate, before compute runs. The total includes the network fee, shown before you pay.</p>
-<p>You sign and pay from your own Fluid wallet; TALA never holds your funds, keys or balance. No custody, no escrow between users, no balances. TALA is a global service: enquiries are welcome worldwide, prices are in USD, and any local-currency equivalent is shown at checkout when paid orders open. Paid consumer sales into the EU/UK are geo-gated until VAT handling is in place.</p>
+<details><summary>Payment &amp; rights</summary><div class="in">
+<p>Total shown and approved before generation. You pay from your own Fluid wallet — TALA never holds your funds or keys. Prices in USD, worldwide.</p>
+<p>Free taste: watermarked, no commercial use. Paid finish: clean delivery, commercial licence as rights exist. AI-generated visuals may carry AI marks; uniqueness and copyright ownership are not promised. Supply only songs, faces and logos you own or may use. No impersonation. Misses the agreed script? Free redo or refund of the making fee. Paid work 18+.</p>
 </div></details>
 </section>
 
-<section>
-<p class="eyebrow">For agents</p>
-<h2>x402 text verdicts.<br><span class="o">$0.01–$0.05 a call.</span></h2>
-<p class="sub">Cheap directed-text checks agents buy mid-task, ready to use. <a href="x402/">Open the x402 shelf →</a></p>
-<div class="shelf">
-<div><code>treatment</code><b>$0.05</b></div>
-<div><code>character-lock</code><b>$0.05</b></div>
-<div><code>scene-plan</code><b>$0.02</b></div>
-<div><code>lyric-map</code><b>$0.02</b></div>
-<div><code>clip-verdict</code><b>$0.02</b></div>
-<div><code>storyboard</code><b>$0.01</b></div>
-</div>
-</section>
-
-
-<section id="studio"><p class="eyebrow">Interactive studio</p>
-<h2>Direct it here.<br><span class="o">Approve before generation.</span></h2>
-<p class="sub">Type your idea, talk it through, approve the script — then watch your free animated preview play here. Your directed clip follows by email. Want changes? Iterate from $1, or wait for your free taste to recharge.</p>
+<section id="studio">
+<p class="eyebrow">Studio</p><h2>Direct it here.</h2>
+<p class="sub">Approve your script, watch your free preview here. Your directed clip follows by email after Lille's final drawing check.</p>
 <div class="studio">
 <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
-
-<div class="panel on" data-p="0"><h3>1 · Your Fluid username</h3><p class="small">Your identity and free-taste key. No password, no keys, ever. No username yet? <a href="https://fluid-wallet.pages.dev">Create one free in Fluid</a>.</p>
-<div class="status" style="margin-top:14px"><b>Before you start</b><span>Your free animated preview plays on this page as soon as you approve your script. Your directed clip is made after that — not instant — and we email you the moment it is ready. No waiting in the dark.</span></div>
-<label style="margin-top:14px">Email for delivery<input id="email" type="email" placeholder="you@example.com" autocomplete="email"></label>
-<label style="margin-top:14px">Fluid username<input id="u" placeholder="username" autocomplete="off"></label>
+<div class="panel on" data-p="0"><h3>1 · You</h3>
+<p class="small" style="margin:8px 0 14px">Fluid username is your free-taste key. No password, no keys. New? <a href="https://fluid-wallet.pages.dev">Create one free</a>.</p>
+<label>Email for delivery<input id="email" type="email" placeholder="you@example.com" autocomplete="email"></label>
+<label style="margin-top:12px">Fluid username<input id="u" placeholder="username" autocomplete="off"></label>
 <div class="row"><button class="btn" onclick="go(1)">Continue</button></div></div>
 
-<div class="panel" data-p="1"><h3>2 · Prompt or MP3</h3><p class="small">MP3 stays on your device on this page — we read its name and length only. Paste lyrics so lip-sync is directed to your real words; uncertain words are flagged, never invented.</p>
-<label style="margin-top:14px">What are we making?<select id="kind"><option>Music video</option><option>Lyric clip</option><option>Movie / short film</option><option>Series episode</option><option>Ad</option><option>Facebook ad</option><option>Personal TikTok</option><option>WhatsApp status</option><option>Animated image</option><option>Documentary</option><option>Comic</option><option>Flyer</option><option>Image</option><option>Animation</option></select></label>
-<label style="margin-top:12px">Your idea / prompt<textarea id="idea" rows="3" placeholder="The picture in your head…"></textarea></label>
-<label style="margin-top:12px">MP3 (optional)<input id="mp3" type="file" accept="audio/*"></label><p class="small" id="mp3info"></p>
-<label style="margin-top:12px">Lyrics / script lines<textarea id="lyrics" rows="4" placeholder="One line per row, exactly as sung…"></textarea></label>
-<div class="row"><button class="btn ghost" onclick="go(0)">Back</button><button class="btn" onclick="direct()">Talk to the director</button></div></div>
+<div class="panel" data-p="1"><h3>2 · Your idea</h3>
+<label style="margin-top:14px">Making<select id="kind"><option>Animation</option><option>Music video</option><option>Lyric clip</option><option>Movie / short film</option><option>Series episode</option><option>Ad</option><option>Facebook ad</option><option>Personal TikTok</option><option>WhatsApp status</option><option>Animated image</option><option>Documentary</option><option>Comic</option><option>Flyer</option><option>Image</option></select></label>
+<label style="margin-top:12px">Prompt<textarea id="idea" rows="3" placeholder="The picture in your head…"></textarea></label>
+<label style="margin-top:12px">MP3 (optional, stays on your device)<input id="mp3" type="file" accept="audio/*"></label><p class="small" id="mp3info"></p>
+<label style="margin-top:12px">Lyrics / lines<textarea id="lyrics" rows="4" placeholder="One line per row, exactly as sung…"></textarea></label>
+<div class="row"><button class="btn ghost" onclick="go(0)">Back</button><button class="btn" onclick="direct()">Talk to Lille</button></div></div>
 
-<div class="panel" data-p="2"><h3>3 · Director conversation</h3><div class="chat" id="chat"></div>
-<label>Your reply / change<textarea id="reply" rows="2" placeholder="Change the ending, wardrobe, emotion…"></textarea></label>
-<div class="row"><button class="btn ghost" onclick="revise()">Revise script</button><button class="btn" onclick="go(3)">Approve script ✓</button></div>
-<p class="small" style="margin-top:10px">Nothing is made until you approve this script.</p></div>
+<div class="panel" data-p="2"><h3>3 · Direct together</h3><div class="chat" id="chat"></div>
+<label>Your change<textarea id="reply" rows="2" placeholder="Change anything…"></textarea></label>
+<div class="row"><button class="btn ghost" onclick="revise()">Revise</button><button class="btn" onclick="go(3)">Approve script ✓</button></div>
+<p class="small" style="margin-top:10px">Nothing is made until you approve.</p></div>
 
-<div class="panel" data-p="3"><h3>4 · Your free taste — watch it</h3>
-<canvas id="preview" width="720" height="720" style="width:100%;border-radius:18px;border:1px solid #333;background:#000"></canvas>
-<div class="row"><button class="btn" onclick="playPreview()">▶ Play preview</button><button class="btn ghost" onclick="downloadPreview()">Download preview</button></div>
-<p class="small" style="margin-top:12px">This animated preview is made from your approved script, watermarked, free to download and share. Your directed clip is made from the same script and shown to you only after Lille's final drawing check passes — never before, never paid for before that check. We email <b id="notifyTo">you</b> when it is ready.</p>
+<div class="panel" data-p="3"><h3>4 · Free taste</h3>
+<canvas id="preview" width="720" height="720" style="margin-top:14px"></canvas>
+<div class="row"><button class="btn" onclick="playPreview()">▶ Play</button><button class="btn ghost" onclick="downloadPreview()">Download</button></div>
+<p class="small" style="margin-top:12px">Watermarked preview from your approved script. Directed clip emailed to <b id="notifyTo">you</b> after Lille's final drawing check.</p>
 <div class="ticket" id="ticket" style="margin-top:12px"></div>
-<div class="row"><button class="btn" onclick="sendTicket()">Send my script &amp; notify me</button><button class="btn ghost" onclick="downloadTicket()">Download my script</button></div>
-<h3 style="margin-top:22px">Want another version?</h3>
-<p class="small">Iterate now from <b>$1</b> — or wait and your free taste recharges: one free taste per Fluid username, recharged when paid finishes fund the next round. We email you when yours is back.</p>
-<div class="row"><button class="btn ghost" onclick="go(2)">Change script</button><button class="btn" onclick="go(4)">Iterate / paid finish →</button></div></div>
+<div class="row"><button class="btn" onclick="sendTicket()">Email me my clip</button><button class="btn ghost" onclick="downloadTicket()">Save script</button></div>
+<p class="small" style="margin-top:16px">Another version? Iterate from <b>$1</b>, or wait for free recharge by email.</p>
+<div class="row"><button class="btn ghost" onclick="go(2)">Change script</button><button class="btn" onclick="go(4)">Paid finish →</button></div></div>
 
-<div class="panel" data-p="4"><h3>5 · Paid finish — total first</h3>
-<label>Package<select id="pkg" class="pkgpick" onchange="price()">
+<div class="panel" data-p="4"><h3>5 · Paid finish</h3>
+<label style="margin-top:14px">Package<select id="pkg" onchange="price()">
 <option value="1">Try Clip ≤5s — $1</option><option value="5">Scene Pack 6×5s — $5</option>
 <option value="20" selected>Directed Teaser ≤30s — $20</option><option value="25">Directed Clip ≤45s — $25</option>
 <option value="30">Directed Minute ≤60s — $30 max</option></select></label>
-<label style="margin-top:12px">Extra iterations<select id="iter" onchange="price()"><option value="0">Included rounds only — $0</option><option value="1">+1 iteration — $1</option><option value="3">+3 iterations — $3</option></select></label>
+<label style="margin-top:12px">Extra iterations<select id="iter" onchange="price()"><option value="0">Included only — $0</option><option value="1">+1 — $1</option><option value="3">+3 — $3</option></select></label>
 <div class="ticket" id="total" style="margin-top:14px"></div>
-<p class="small" style="margin-top:12px">Free recharge: every paid finish funds free tastes; your included revision rounds never cost extra. Pay from your own wallet — TALA never holds your funds or keys. Network fee is shown by your wallet before you sign; if it changes the total, stop and ask us first.</p>
-<div class="row"><a class="btn" href="https://fluid-wallet.pages.dev">Pay with Fluid</a><button class="btn ghost" onclick="copyPay()">Copy TALA pay address</button></div>
+<p class="small" style="margin-top:12px">We confirm exact total before you pay. Pay from your own wallet.</p>
+<div class="row"><a class="btn" href="https://fluid-wallet.pages.dev">Pay with Fluid</a><button class="btn ghost" onclick="copyPay()">Copy pay address</button></div>
 <p class="small" id="copied" style="margin-top:8px"></p>
-<div class="row"><button class="btn ghost" onclick="go(3)">Back</button><button class="btn" onclick="sendOrder()">Send order + script by email</button></div>
-<p class="small" style="margin-top:10px">We confirm your plan and exact total before you pay.</p></div>
+<div class="row"><button class="btn ghost" onclick="go(3)">Back</button><button class="btn" onclick="sendOrder()">Send order</button></div></div>
 </div></section>
+
+<section>
+<p class="eyebrow">For agents</p><h2>x402 verdicts <span class="o">$0.01–$0.05</span></h2>
+<p class="sub"><a href="x402/">Open the shelf →</a></p>
+<div class="shelf">
+<div><code>treatment</code><b>$0.05</b></div><div><code>character-lock</code><b>$0.05</b></div>
+<div><code>scene-plan</code><b>$0.02</b></div><div><code>lyric-map</code><b>$0.02</b></div>
+<div><code>clip-verdict</code><b>$0.02</b></div><div><code>storyboard</code><b>$0.01</b></div>
+</div></section>
+
 <section id="enquiry">
-<p class="eyebrow">Waitlist · Enquiries</p>
-<h2>Tell us what<br>you want to <span class="o">make.</span></h2>
-<p class="sub">Global waitlist open. Your message opens in your own email app — nothing is stored by this page.</p>
+<h2>Something bigger?</h2><p class="sub">Tell us. Opens in your email app.</p>
 <form id="enquiry-form">
-<label>Your name<input name="name" required autocomplete="name" placeholder="Name"></label>
-<label>Email<input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
-<label>Fluid username <span style="color:var(--dim);font-weight:500">(optional — needed for a free taste)</span><input name="fluid" autocomplete="off" placeholder="username"></label>
-<label>What do you want to make?<select name="kind"><option>Movie / short film</option><option>Series episode</option><option>Music video</option><option>Lyric clip</option><option>Ad</option><option>Facebook ad</option><option>Personal TikTok</option><option>WhatsApp status</option><option>Animated image</option><option>Documentary</option><option>Other visual work</option></select></label>
-<label class="full">Your story, song or idea<textarea name="msg" rows="4" required placeholder="The picture in your head, in a few lines…"></textarea></label>
-<div class="full"><button class="btn" type="submit" style="width:100%">Send enquiry by email</button></div>
+<label>Name<input name="name" required autocomplete="name"></label>
+<label>Email<input name="email" type="email" required autocomplete="email"></label>
+<label>Fluid username (optional)<input name="fluid" autocomplete="off"></label>
+<label>Making<select name="kind"><option>Movie / short film</option><option>Series episode</option><option>Music video</option><option>Ad</option><option>Facebook ad</option><option>Personal TikTok</option><option>WhatsApp status</option><option>Animated image</option><option>Documentary</option><option>Other visual work</option></select></label>
+<label class="full">Your idea<textarea name="msg" rows="3" required></textarea></label>
+<div class="full"><button class="btn" type="submit" style="width:100%">Send enquiry</button></div>
 </form>
-<p class="privacy" style="margin-top:16px"><strong style="color:#e8e8e8">Privacy, before you type:</strong> we collect only what you put in this form (name, email, Fluid username if you give one, and your message) to reply to your enquiry and run the waitlist. We do not sell personal data. Prompts/assets for a future job would be sent to AI/cloud processors, which may process in other countries, and named on request. Contact us to access or delete your data.</p>
-<p style="margin-top:14px;color:var(--mut);font-size:.94rem">Prefer a marketplace? <a href="https://contra.com/s/ZPr6Yo7Z-directed-ai-animated-video-music-video-ad-lyric-clip">TALA on Contra</a> — enquiries only until proof grades, no paid orders yet.</p>
-<details><summary>Disclosures</summary><div class="in">
-<p>Visuals are AI-generated and directed frame by frame by TALA/Lille. Output may carry AI identification marks. Uniqueness and copyright ownership are not promised: you receive a commercial licence to use the delivered video as rights exist, subject to the generation provider's terms recorded for your job. You confirm you own or have permission for every song, voice, face, logo and asset you supply. No deepfake or impersonation work. If generation fails or delivery does not match the agreed spec, we re-run free or refund the generation fee; network gas already spent on-chain cannot be refunded. Nothing here limits your statutory consumer rights. Paid work is 18+.</p>
-</div></details>
+<p class="small" style="margin-top:14px">Privacy: only what you type here, to reply. No sale of personal data. Ask us to access or delete it. Also on <a href="https://contra.com/s/ZPr6Yo7Z-directed-ai-animated-video-music-video-ad-lyric-clip">Contra</a>.</p>
 </section>
 </main>
-
-<footer><div class="wrap">
-<img src="tala-logo.webp" alt="TALA by Lille" width="528" height="470">
-<p>Kanu Chukwuka Gideon trading as TALA — directed animation by Lille.</p>
-<p>Identity and payment via <a href="https://fluid-wallet.pages.dev">Fluid wallet</a>: sign up free, your username is your TALA identity. First use of the TALA by Lille name: December 2026.</p>
-</div></footer>
-
-<div class="dock"><div class="p">Free taste<span>script approved first</span></div><a class="btn" href="#studio">Direct yours</a></div>
-
+<footer><div class="wrap"><img src="tala-logo.webp" alt="TALA by Lille">
+<p>Kanu Chukwuka Gideon trading as TALA · directed animation by Lille · identity &amp; payment via <a href="https://fluid-wallet.pages.dev">Fluid</a></p></div></footer>
+<div class="dock"><b>Free taste<span>prompt · approve · watch</span></b><a class="btn" href="studio/">Direct yours</a></div>
+<script>
+function startFromHero(){var v=document.getElementById('heroPrompt').value.trim();
+if(v)document.getElementById('idea').value=v;
+location.href='studio/?prompt='+encodeURIComponent(v)+'&kind='+encodeURIComponent(document.getElementById('kind').value)}
+document.querySelectorAll('#formatChips .chip').forEach(function(c){c.onclick=function(){
+document.querySelectorAll('#formatChips .chip').forEach(function(x){x.classList.remove('on')});c.classList.add('on');
+var k=document.getElementById('kind');for(var i=0;i<k.options.length;i++)if(k.options[i].text===c.textContent)k.selectedIndex=i;
+document.getElementById('heroPrompt').focus()}});
+</script>
 <script>
 document.getElementById('enquiry-form').addEventListener('submit',function(e){e.preventDefault();
 var f=new FormData(this);
