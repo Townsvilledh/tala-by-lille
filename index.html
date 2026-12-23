@@ -47,7 +47,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.82);backdrop-filt
 .eyebrow::before{content:"";width:22px;height:2px;background:var(--org);border-radius:2px}
 h1{font-size:clamp(2.6rem,9vw,4.6rem);line-height:1.02;letter-spacing:-.03em;font-weight:850;margin:16px 0 14px}
 h1 .o{color:var(--org)}
-.lede{font-size:1.13rem;color:var(--mut);max-width:34rem}
+.lede{font-size:1.13rem;color:var(--mut);max-width:min(34rem,100%)}
 .lede strong{color:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin:20px 0 22px}
 .chip{font-size:.82rem;font-weight:600;color:#e8e8e8;border:1px solid #2b2b2b;background:linear-gradient(180deg,#141414,#0a0a0a);padding:7px 13px;border-radius:999px;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
@@ -150,9 +150,9 @@ select.pkgpick{margin-top:10px}.small{color:var(--mut);font-size:.9rem}
 <div>
 <p class="eyebrow">Directed animation</p>
 <h1>Anything visual.<br>Directed <span class="o">frame<br>by frame.</span></h1>
-<p class="lede">Lille co-directs your story scene by scene — character consistent, lips synced to the vocal, cuts on the beat. <strong>Animation only.</strong> Never stills dressed as video.</p>
+<p class="lede">For any creator — music, series, movie, Facebook ad, status, comic, flyer, image or animation. The artist work you see is an example only. Lille directs to a 100 standard: visuals first, lip-sync exact where the piece needs it, character consistent scene to scene.</p>
 <div class="chips" aria-label="Formats">
-<span class="chip">Movie</span><span class="chip">Series</span><span class="chip">Music video</span><span class="chip">Lyric clip</span><span class="chip">Ad</span><span class="chip">Facebook ad</span><span class="chip">TikTok</span><span class="chip">WhatsApp status</span><span class="chip">Animated image</span><span class="chip">Documentary</span>
+<span class="chip">Movie</span><span class="chip">Series</span><span class="chip">Music video</span><span class="chip">Lyric clip</span><span class="chip">Ad</span><span class="chip">Facebook ad</span><span class="chip">TikTok</span><span class="chip">WhatsApp status</span><span class="chip">Animated image</span><span class="chip">Documentary</span><span class="chip">Comic</span><span class="chip">Flyer</span><span class="chip">Image</span>
 </div>
 <div class="cta"><a class="btn" href="#studio">Direct yours free</a><a class="btn ghost" href="#packages">Packages $1–$30</a></div>
 <div class="trust"><span>No Lille download required</span><span>Script approved first</span><span>Total price before generation</span></div>
@@ -193,7 +193,7 @@ select.pkgpick{margin-top:10px}.small{color:var(--mut);font-size:.9rem}
 <div class="grid c3 ladder" style="margin-top:24px">
 <div class="card"><span class="tag">Free</span><div class="free">Door</div><h3>This page</h3><p>Fluid wallet signup, treatment and scene-plan text.</p></div>
 <div class="card"><span class="tag">Free</span><div class="free">Taste</div><h3>One proof clip</h3><p>Watermarked, up to 5 seconds, one per Fluid username. No commercial licence. Queued when free slots are full.</p></div>
-<div class="card"><span class="tag">$1–$30</span><div class="free">Finish</div><h3>Clean delivery</h3><p>Commercial licence included, generated on paid commercial provider tiers.</p></div>
+<div class="card"><span class="tag">$1–$30</span><div class="free">Finish</div><h3>Clean delivery</h3><p>Commercial licence as rights exist, generated on paid commercial provider tiers.</p></div>
 </div>
 <div class="fund"><strong>Every paid finish funds free first clips</strong> for creators with no money.</div>
 </section>
@@ -201,9 +201,9 @@ select.pkgpick{margin-top:10px}.small{color:var(--mut);font-size:.9rem}
 <section id="packages">
 <p class="eyebrow">Packages</p>
 <h2>Total price first.<br><span class="o">Nothing after.</span></h2>
-<p class="sub">Approved before generation. Longer film and series quoted per finished minute, total agreed first.</p>
+<p class="sub">Prices match the work and the result — small piece, small price; directed minute, $30 max. Approved before generation. Longer film and series quoted per finished minute, total agreed first.</p>
 <div class="pkgs">
-<div class="pkg"><div class="price">$1</div><div><h3>Try Clip</h3><p>≤5s animated clip · 720p · 1 re-roll · commercial licence</p><p class="ex">WhatsApp-status image, TikTok hook</p></div></div>
+<div class="pkg"><div class="price">$1</div><div><h3>Try Clip</h3><p>≤5s animated clip · 720p · 1 re-roll · commercial licence as rights exist</p><p class="ex">WhatsApp-status image, TikTok hook</p></div></div>
 <div class="pkg"><div class="price">$5</div><div><h3>Scene Pack</h3><p>6×5s clips · one character lock · both aspects</p><p class="ex">Facebook-ad variants, lyric scene pack</p></div></div>
 <div class="pkg hot"><div class="price">$20</div><div><h3>Directed Teaser</h3><p>≤30s · 1080p · treatment + character lock + lip-sync · 2 revision rounds</p><p class="ex">Ad master, series teaser</p></div></div>
 <div class="pkg"><div class="price">$25</div><div><h3>Directed Clip</h3><p>≤45s · 3 aspects · captions · 2 revision rounds</p><p class="ex">Directed TikTok, full ad with cutdowns</p></div></div>
@@ -232,7 +232,7 @@ select.pkgpick{margin-top:10px}.small{color:var(--mut);font-size:.9rem}
 
 <section id="studio"><p class="eyebrow">Interactive studio</p>
 <h2>Direct it here.<br><span class="o">Approve before generation.</span></h2>
-<p class="sub">Honest route: this page directs, scripts and queues. Generation is not instant and is never faked — free tastes run when a free slot opens; paid finishes run after total-price approval and payment.</p>
+<p class="sub">Honest route: test your own prompt here. This page directs, scripts and queues — generation is never faked. Our own director brain routes each scene to its strength (PixVerse-class lip-sync for performance) and QA-checks it against the standard before delivery. Free taste: playable, audible, watermarked, non-commercial. Paid finish: clean delivery with commercial licence as rights exist.</p>
 <div class="studio">
 <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
 
@@ -241,7 +241,7 @@ select.pkgpick{margin-top:10px}.small{color:var(--mut);font-size:.9rem}
 <div class="row"><button class="btn" onclick="go(1)">Continue</button></div></div>
 
 <div class="panel" data-p="1"><h3>2 · Prompt or MP3</h3><p class="small">MP3 stays on your device on this page — we read its name and length only. Paste lyrics so lip-sync is directed to your real words; uncertain words are flagged, never invented.</p>
-<label style="margin-top:14px">What are we making?<select id="kind"><option>Music video</option><option>Lyric clip</option><option>Movie / short film</option><option>Series episode</option><option>Ad</option><option>Facebook ad</option><option>Personal TikTok</option><option>WhatsApp status</option><option>Animated image</option><option>Documentary</option></select></label>
+<label style="margin-top:14px">What are we making?<select id="kind"><option>Music video</option><option>Lyric clip</option><option>Movie / short film</option><option>Series episode</option><option>Ad</option><option>Facebook ad</option><option>Personal TikTok</option><option>WhatsApp status</option><option>Animated image</option><option>Documentary</option><option>Comic</option><option>Flyer</option><option>Image</option><option>Animation</option></select></label>
 <label style="margin-top:12px">Your idea / prompt<textarea id="idea" rows="3" placeholder="The picture in your head…"></textarea></label>
 <label style="margin-top:12px">MP3 (optional)<input id="mp3" type="file" accept="audio/*"></label><p class="small" id="mp3info"></p>
 <label style="margin-top:12px">Lyrics / script lines<textarea id="lyrics" rows="4" placeholder="One line per row, exactly as sung…"></textarea></label>
@@ -297,7 +297,7 @@ select.pkgpick{margin-top:10px}.small{color:var(--mut);font-size:.9rem}
 <p>Identity and payment via <a href="https://fluid-wallet.pages.dev">Fluid wallet</a>: sign up free, your username is your TALA identity. First use of the TALA by Lille name: December 2026.</p>
 </div></footer>
 
-<div class="dock"><div class="p">$1–$30<span>total price first</span></div><a class="btn" href="#studio">Direct yours</a></div>
+<div class="dock"><div class="p">Free taste<span>script approved first</span></div><a class="btn" href="#studio">Direct yours</a></div>
 
 <script>
 document.getElementById('enquiry-form').addEventListener('submit',function(e){e.preventDefault();
@@ -321,11 +321,11 @@ function direct(){if(!$('u').value.trim()){alert('Add your Fluid username first 
 $('chat').innerHTML='<div class="bubble me">'+$('kind').value+': '+($('idea').value||'direct my piece')+'</div><div class="bubble"><b>Lille, director:</b><br>'+scriptText().replace(/\n/g,'<br>')+'<br><br>Approve, or tell me what to change. Uncertain lyric words will be checked with you, never invented.</div>';go(2)}
 function revise(){var r=$('reply').value.trim();if(!r)return;
 $('chat').innerHTML+='<div class="bubble me">'+r+'</div><div class="bubble"><b>Lille:</b> Noted and folded into the script — "'+r+'". Approve when it reads right; nothing generates before your approval.</div>';$('reply').value=''}
-function ticketText(){return 'TALA FREE-TASTE QUEUE TICKET\nFluid username: '+$('u').value.trim()+'\n'+scriptText()+'\nProof: ≤5s, watermarked, no commercial licence. Queued when free slots are full; slot confirmed by reply. No instant generation promised.'}
+function ticketText(){return 'TALA FREE-TASTE QUEUE TICKET\nFluid username: '+$('u').value.trim()+'\n'+scriptText()+'\nProof: ≤5s playable + audible, watermarked, non-commercial only. Queued when free slots are full; slot confirmed by reply. No instant generation promised.'}
 function ticket(){$('ticket').textContent=ticketText()}
 function downloadTicket(){var b=new Blob([ticketText()],{type:'text/plain'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='tala-free-taste-ticket.txt';a.click()}
 function sendTicket(){location.href='mailto:kanugideontownsville@gmail.com?subject='+encodeURIComponent('TALA free-taste queue — '+$('u').value.trim())+'&body='+encodeURIComponent(ticketText())}
-function price(){var t=+$('pkg').value+ +$('iter').value;$('total').textContent='TOTAL BEFORE GENERATION: $'+t+'\n'+$('pkg').selectedOptions[0].text+'\n'+$('iter').selectedOptions[0].text+'\nClean delivery, commercial licence as rights exist. QA fail: free re-run or generation-fee refund.'}
+function price(){var t=+$('pkg').value+ +$('iter').value;$('total').textContent='TOTAL BEFORE GENERATION: $'+t+'\n'+$('pkg').selectedOptions[0].text+'\n'+$('iter').selectedOptions[0].text+'\nClean delivery, commercial licence included as rights exist. QA fail: free re-run or generation-fee refund.'}
 function copyPay(){navigator.clipboard&&navigator.clipboard.writeText('0x48b15adaA6dC8171BD94468c6D3b999a6921B36B');$('copied').textContent='TALA pay address copied: 0x48b15adaA6dC8171BD94468c6D3b999a6921B36B — pay only after we confirm your exact total.'}
 function sendOrder(){var t=+$('pkg').value+ +$('iter').value;
 location.href='mailto:kanugideontownsville@gmail.com?subject='+encodeURIComponent('TALA order $'+t+' — '+$('u').value.trim())+'&body='+encodeURIComponent(ticketText()+'\n\nPAID FINISH: '+$('pkg').selectedOptions[0].text+' + '+$('iter').selectedOptions[0].text+' = $'+t+' total. Confirm plan + exact total before I pay via Fluid/WalletConnect.')}
